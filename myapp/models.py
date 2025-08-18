@@ -35,3 +35,70 @@ class AboutServiceModel(models.Model):
      description = RichTextField()
      created_at = models.DateTimeField(auto_now_add=True)
      updated_at = models.DateTimeField(auto_now=True)      
+
+class ServiceModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4,editable=False)
+     image = models.ImageField(upload_to='service')
+     tag_line = RichTextField()
+     title = RichTextField()
+     description = RichTextField()
+     created_at = models.DateTimeField(auto_now_add=True)
+     updated_at = models.DateTimeField(auto_now=True)     
+
+class ServiceSectionModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4,editable=False)
+     title = RichTextField()
+     description = RichTextField()
+     created_at = models.DateTimeField(auto_now_add=True)
+     updated_at = models.DateTimeField(auto_now=True)          
+
+class ResumeModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4,editable=False)
+     tag_line = RichTextField()
+     title =RichTextField()
+     description = RichTextField()
+     created_at = models.DateTimeField(auto_now_add=True)
+     updated_at = models.DateTimeField(auto_now=True)          
+
+class EducationModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4,editable=False)
+     title = RichTextField() 
+     sub_title =RichTextField()
+     duration = RichTextField()
+     description = RichTextField()
+     created_at = models.DateTimeField(auto_now_add=True)
+     updated_at = models.DateTimeField(auto_now=True)    
+
+class ExperienceModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4,editable=False)
+     image = models.ImageField(upload_to='experience')
+     title = RichTextField()
+     tag_line = RichTextField()
+     sub_title = RichTextField()
+     name = RichTextField()
+     description = RichTextField()
+     created_at = models.DateTimeField(auto_now_add=True)
+     updated_at = models.DateTimeField(auto_now=True)   
+
+
+class ContactModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4,editable=False)
+     title = RichTextField()
+     email = RichTextField()
+     location = RichTextField()
+     contact = RichTextField()
+     created_at = models.DateTimeField(auto_now_add=True)
+     updated_at = models.DateTimeField(auto_now=True)   
+
+
+class ContactInfoModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = RichTextField()
+    phone = RichTextField()
+    email = RichTextField()
+    subject = RichTextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Contact from {self.name}"

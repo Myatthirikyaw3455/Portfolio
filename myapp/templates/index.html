@@ -5,6 +5,8 @@
 
     <!-- tmp banner area start --> 
      {% for i in banner %}
+     <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
 <div class="tmp-banner-one-area style-2" id="home" style="background-image: url('{{ i.background_image.url }}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="banner-one-main-wrapper">
@@ -58,7 +60,7 @@
                         {% for i in aboutdesign %}
                         <div class="design-card tmp-scroll-trigger tmp-fade-in animation-order-2">
                             <div class="design-card-img">
-                                <div class="icon"><i class="fa-sharp fa-thin fa-lock"></i></div>
+                                <div class="icon"> <i class="fa-sharp fa-thin fa-lock"></i></div>
                             </div>
                             <div class="card-info">
                                 <h3 class="card-title">{{ i.card_title|safe }}</h3>
@@ -115,37 +117,31 @@
     <!-- Tpm Latest Service Area Start -->
     <section class="latest-service-area tmp-section-gapTop" id="service">
         <div class="container">
+            {% for i in service %}
             <div class="section-head mb--50">
                 <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
-                    <span class="subtitle">Latest Service</span>
+                    <span class="subtitle">{{ i.tag_line|safe }}</span>
                 </div>
-                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Inspiring The World One
-                    <br> Project
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.title|safe }}
                 </h2>
-                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3"> Business consulting
-                    consultants provide expert advice and guida
-                    businesses to help them improve their performance, efficiency, and organizational </p>
+                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3"> {{ i.description|safe }}</p>
             </div>
+            {% endfor %}
             <div class="row">
+                {% for i in servicesection %}
                 <div class="col-lg-6">
                     <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
-                        <h2 class="service-card-num"><span>01.</span>A Portfolio of Creativity</h2>
-                        <p class="service-para">Business consulting consultants provide expert advice and guida the a
-                            businesses to help theme their performance efficiency</p>
-                    </div>
-                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-2">
-                        <h2 class="service-card-num"><span>02.</span>My Portfolio of Innovation</h2>
-                        <p class="service-para">My work is driven by the belief that thoughtful design and strategic planning can empower brands, transform businesses</p>
-                    </div>
-                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-3">
-                        <h2 class="service-card-num"><span>03.</span>A Showcase of My Projects</h2>
-                        <p class="service-para">In this portfolio, you’ll find a curated selection of projects that highlight my skills in [Main Areas, e.g., responsive web design</p>
+                        <h2 class="service-card-num">{{ i.title|safe }}</h2>
+                        <p class="service-para">{{ i.description|safe }}</p>
                     </div>
                 </div>
+                {% endfor %}
                 <div class="col-lg-6">
+                    {% for i in service %}
                     <div class="service-card-user-image">
-                        <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{% static 'assets/images/services/latest-services-user-image.png' %}" alt="latest-user-image">
+                        <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{{ i.image.url }}" alt="latest-user-image">
                     </div>
+                    {% endfor %}
                 </div>
             </div>
         </div>
@@ -345,7 +341,7 @@
 
                             <div class="col-lg-4 col-md-6 col-sm-12">
                                 <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-1">
-                                    <img src="a{% static 'ssets/images/latest-portfolio/tab-image-6.png' %}" alt="tab-image">
+                                    <img src="a{% static 'assets/images/latest-portfolio/tab-image-6.png' %}" alt="tab-image">
                                     <div class="portfolio-card-content-wrap">
                                         <div class="content-left">
                                             <p class="portfoli-card-para">Development</p>
@@ -864,80 +860,57 @@
     <!-- Tpm Education Experience Area Start -->
     <section class="education-experience tmp-section-gapTop" id="resume">
         <div class="container">
+            {% for i in resume %}
             <div class="section-head mb--50">
                 <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
-                    <span class="subtitle">Education & Experience</span>
+                    <span class="subtitle">{{ i.tag_line|safe }}</span>
                 </div>
-                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Empowering Creativity
-                    <br> through
-                </h2>
-                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">Business consulting
-                    consultants provide expert advice and guida
-                    businesses to help them improve their performance, efficiency, and organizational</p>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">{{ i.title|safe }}</h2>
+                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">{{ i.description|safe }}</p>
             </div>
-            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Education <span><img
-                        src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span>
+            {% endfor %}
+            {% for i in education%}
+            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">{{ i.title|safe }} <span>
+                <img src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span>
             </h2>
+            {% endfor %}
+
+            {% for i in education%}
             <div class="row g-5">
                 <div class="col-lg-6 col-sm-6">
                     <div class="education-experience-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
-                        <h4 class="edu-sub-title">Trainer Marketing</h4>
-                        <h2 class="edu-title">2005-2009</h2>
-                        <p class="edu-para">A personal portfolio is a curated collection of an individual's professional
-                            work, showcasing their skills, experience A personal portfolio.</p>
+                        <h4 class="edu-sub-title">{{ i.sub_title|safe }}</h4>
+                        <h2 class="edu-title">{{ i.duration|safe }}</h2>
+                        <p class="edu-para">{{ i.description|safe }}</p>
                     </div>
                 </div>
-                <div class="col-lg-6 col-sm-6">
-                    <div class="education-experience-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-2">
-                        <h4 class="edu-sub-title">Assistant Director</h4>
-                        <h2 class="edu-title">2010-2014</h2>
-                        <p class="edu-para">Each project here showcases my commitment to excellence and adaptability, tailored to meet each client’s unique needs.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-sm-6">
-                    <div class="education-experience-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-3">
-                        <h4 class="edu-sub-title">Design Assistant</h4>
-                        <h2 class="edu-title">2008-2012</h2>
-                        <p class="edu-para">I’ve had the privilege of working with various clients, from startups to established companies, helping bring their visions to life.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-sm-6">
-                    <div class="education-experience-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-4">
-                        <h4 class="edu-sub-title">Design Assistant</h4>
-                        <h2 class="edu-title">2008-2012</h2>
-                        <p class="edu-para">Each project here showcases my commitment to excellence and adaptability, tailored to meet each client’s unique needs a personal.</p>
-                    </div>
-                </div>
+             {% endfor %}
             </div>
+            {% for i in experience %}
             <div class="experiences-wrapper">
                 <div class="row">
                     <div class="col-lg-6">
                         <div class="experiences-wrap-left-content">
-                            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Experiences <span><img
+                            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">{{ i.title|safe }} <span><img
                             src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span></h2>
 
                             <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-1">
-                                <p class="ex-subtitle">experience</p>
-                                <h2 class="ex-name">Soft Tech (2 Years)</h2>
-                                <h3 class="ex-title">UI/UX Designer</h3>
-                                <p class="ex-para">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-                                    desi dolore eu fugiat nulla pariatu Duis aute irure.</p>
+                                <p class="ex-subtitle">{{ i.tag_line|safe }}</p>
+                                <h2 class="ex-name">{{ i.sub_title|safe }}</h2>
+                                <h3 class="ex-title">{{ i.name|safe }}</h3>
+                                <p class="ex-para">{{ i.description|safe }}.</p>
                             </div>
-                            <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-2">
-                                <p class="ex-subtitle">experience</p>
-                                <h2 class="ex-name">ModernTech (3 Years)</h2>
-                                <h3 class="ex-title">App Developer</h3>
-                                <p class="ex-para">In this portfolio, you’ll find a curated selection of projects that highlight my skills in [Main Areas, e.g., responsive web design.</p>
-                            </div>
+                            
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="experiences-wrap-right-content">
-                            <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{% static 'assets/images/experiences/expert-img.jpg'' %}" alt="expert-img">
+                            <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{{ i.image.url }}" alt="expert-img">
                         </div>
                     </div>
                 </div>
             </div>
+            {% endfor %}
         </div>
     </section>
     <!-- Tpm Education Experience Area End -->
@@ -1192,74 +1165,78 @@
         <div class="container">
             <div class="get-in-touch-wrapper tmponhover">
                 <div class="row g-5 align-items-center">
+                    {% for i in contact %}
                     <div class="col-lg-5">
                         <div class="contact-inner">
                             <div class="section-head section-head-one-side text-align-left tmp-scroll-trigger tmp-fade-in animation-order-1">
-                                <span class="title-left">Get Ready To Create Great</span>
+                                <span class="title-left">{{ i.title|safe }}</span>
                             </div>
                             <ul class="ft-link v2">
                                 <li class="tmp-scroll-trigger tmp-fade-in animation-order-1 tmp-link-animation">
                                     <span class="ft-icon"><i class="fa-solid fa-envelope"></i></span>
                                     <div class="ft-link-wrap">
                                         <h4 class="link-title">E-mail:</h4>
-                                        <a href="#">nafiz125@gmail.com</a>
+                                        <a href="#">{{ i.email|safe }}</a>
                                     </div>
                                 </li>
                                 <li class="tmp-scroll-trigger tmp-fade-in animation-order-2">
                                     <span class="ft-icon"><i class="fa-solid fa-location-dot"></i></span>
                                     <div class="ft-link-wrap">
                                         <h4 class="link-title">Location:</h4>
-                                        <div>3891 Ranchview Dr. Richardson</div>
+                                        <div>{{ i.location|safe }}</div>
                                     </div>
                                 </li>
                                 <li class="tmp-scroll-trigger tmp-fade-in animation-order-3 tmp-link-animation">
                                     <span class="ft-icon"><i class="fa-solid fa-location-dot"></i></span>
                                     <div class="ft-link-wrap">
-                                        <h4 class="link-title">Contact:</h4>
-                                        <a href="#">01245789321</a>
+                                        <h4 class="link-title">Ph no.:</h4>
+                                        <a href="#">{{ i.contact|safe }}</a>
                                     </div>
                                 </li>
                             </ul>
                         </div>
                     </div>
-                    <div class="col-lg-7">
+                    {% endfor %}
+                {% for i in contactinfo %}
+                 <div class="col-lg-7">
                         <div class="contact-inner">
                             <div class="section-head section-head-one-side text-align-left tmp-scroll-trigger tmp-fade-in animation-order-1">
-                                <span class="title">GET IN TOUCH</span>
+                                <span class="title">Keep In Touch</span>
                             </div>
                             <div class="contact-form">
                                 <div id="form-messages" class="error"></div>
-                                <form class="tmp-dynamic-form" id="contact-form" method="POST" action="https://inversweb.com/product/html/reeni/mailer.php">
+                            <form class="tmp-dynamic-form" id="contact-form" method="POST" action="">
+                              {% csrf_token %}
                                     <div class="contact-form-wrapper row">
                                         <div class="col-lg-6">
                                             <div class="form-group">
+                                                <h3>{{ i.name|safe }}</h3>
                                                 <input class="input-field" name="name" id="contact-name" placeholder="Your Name" type="text" required>
                                             </div>
                                         </div>
 
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <input class="input-field" name="phone" id="contact-phone" placeholder="Phone Number" type="tel" required>
+                                             <h3>{{ i.phone|safe }}</h3>
+                                                <input class="input-field" name="phone" id="contact-phone" placeholder="Your Phone" type="tel" required>
                                             </div>
                                         </div>
 
                                         <div class="col-lg-6">
                                             <div class="form-group">
+                                             <h3>{{ i.email|safe }}</h3>
                                                 <input class="input-field" id="contact-email" name="email" placeholder="Your Email" type="email" required>
                                             </div>
                                         </div>
 
                                         <div class="col-lg-6">
                                             <div class="form-group">
+                                             <h3>{{ i.subject|safe }}</h3>
                                                 <input class="input-field" type="text" id="subject" name="subject" placeholder="Subject">
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <textarea class="input-field" placeholder="Your Message" name="message" id="contact-message" required></textarea>
-                                            </div>
-                                        </div>
+
 
                                         <div class="col-lg-12">
                                             <div class="tmp-button-here">
@@ -1279,6 +1256,7 @@
 
                         </div>
                     </div>
+                    {% endfor %}
                 </div>
             </div>
         </div>
@@ -1922,27 +1900,6 @@
                                             </div>
                                             <div class="inner">
                                                 <h3 class="title"><a href="index-white.html">Main Demo</a></h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Single Content  -->
-
-                                <!-- Start Single Content  -->
-                                <div class="col-lg-4 col-md-6 col-12">
-                                    <div class="single-demo">
-                                        <div class="inner">
-                                            <div class="thumbnail">
-                                                <a href="index-02-white.html">
-                                                    <img class="w-100" src="a{% static 'ssets/images/demo/home-2-white.png' %}" alt="Personal Portfolio">
-                                                    <span class="overlay-content">
-                                                    <span class="overlay-text">View Demo <i
-                                                            class="feather-external-link"></i></span>
-                                                    </span>
-                                                </a>
-                                            </div>
-                                            <div class="inner">
-                                                <h3 class="title"><a href="index-02-white.html">Demo 02</a></h3>
                                             </div>
                                         </div>
                                     </div>
