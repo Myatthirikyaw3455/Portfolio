@@ -4,7 +4,7 @@ from django.contrib import messages
 # Create your views here.
 
 def HomePage(request):
-    banner = BannerModel.objects.all()
+    banner = BannerModel.objects.all()[:1]
     about  = AboutModel.objects.all()
     aboutdesign = AboutDesignModel.objects.all()
     aboutservice = AboutServiceModel.objects.all()
